@@ -5,11 +5,12 @@
 </p>
 
 <p align="center">
-  <strong>Integrare Home Assistant (HACS) pentru Catalogul Electronic Școlar din Republica Moldova (<a href="https://agenda.sime.md">agenda.sime.md</a>).</strong>
+  <strong>Integrare Home Assistant (Marketplace / HACS) pentru Catalogul Electronic Școlar din Republica Moldova (<a href="https://agenda.sime.md">agenda.sime.md</a>).</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/hacs/default"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom"></a>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=prescornic&repository=ha-agenda-sime-md&category=integration"><img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?logo=homeassistant&logoColor=white" alt="Home Assistant Marketplace"></a>
+  <a href="https://github.com/prescornic/ha-agenda-sime-md/releases"><img src="https://img.shields.io/github/v/release/prescornic/ha-agenda-sime-md" alt="Release"></a>
   <a href="https://github.com/prescornic/ha-agenda-sime-md/actions/workflows/validate.yml"><img src="https://github.com/prescornic/ha-agenda-sime-md/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
 </p>
@@ -26,7 +27,7 @@ Această integrare aduce catalogul școlar SIME direct în tabloul de bord Home 
 
 - 📊 **Note & Medii în Timp Real (Grades & Averages):**
   - **Ultima notă** (`sensor.<elev>_latest_grade`), extrasă din *Performanță -> Note recente* (`P1_LAST_3_EVAL_LIST`) pentru detectarea promptă a calificativelor noi, cu atribute bogate (disciplină, dată, profesor, temă).
-  - **Media generală** (`sensor.<elev>_general_average`) calculată automat din mediile semestriale.
+  - **Media generală** (`sensor.<elev>_general_average`) calculată automat din mediile semestriale (disciplinele evaluate fără notă, ex. *Educație pentru societate*, sunt excluse).
   - **Medii pe discipline** (`sensor.<elev>_<disciplina>_average`) create dinamic pentru fiecare materie din catalog.
 - 🚨 **Absențe & Alerte Instantanee (Attendance & Live Alerts):**
   - Contor total absențe (`sensor.<elev>_absences`) cu clasificare motivate / nemotivate în atribute.
@@ -53,12 +54,32 @@ Această integrare aduce catalogul școlar SIME direct în tabloul de bord Home 
 
 ## 📦 Instalare (Installation)
 
-### Prin HACS (Recomandat)
+### Instalare rapidă (1-click)
+
+Apăsați butoanele de mai jos pentru a deschide direct instanța voastră Home Assistant:
+
+| Pas | Acțiune |
+| :--- | :--- |
+| 1. Instalare din Marketplace | [![Deschide în Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=prescornic&repository=ha-agenda-sime-md&category=integration) |
+| 2. Adăugare integrare (după repornire) | [![Adaugă integrarea în Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=agenda_sime_md) |
+
+> [!NOTE]
+> Începând cu **Home Assistant 2026.11**, HACS a fost integrat în nucleul Home Assistant sub numele de **Marketplace** (**Setări** > **Marketplace**). Nu mai este necesară instalarea separată a HACS.
+
+### Prin Marketplace (Home Assistant 2026.11+, Recomandat)
+1. În Home Assistant, navigați la **Setări** > **Marketplace**.
+2. Apăsați pe meniul cu trei puncte din colțul dreapta-sus > **Depozite personalizate (Custom repositories)**.
+3. Adăugați URL-ul: `https://github.com/prescornic/ha-agenda-sime-md` cu categoria **Integration**.
+4. Căutați **Agenda SIME MD**, apăsați **Descărcare (Download)** și reporniți Home Assistant.
+
+### Prin HACS (Home Assistant < 2026.11)
 1. Asigurați-vă că aveți instalat [HACS](https://hacs.xyz/).
-2. În Home Assistant, navigați la **HACS** > **Integrări**.
-3. Apăsați pe meniul cu trei puncte din colțul dreapta-sus > **Depozite personalizate (Custom repositories)**.
-4. Adăugați URL-ul: `https://github.com/prescornic/ha-agenda-sime-md` cu categoria **Integration**.
-5. Căutați **Agenda SIME MD**, apăsați **Descărcare (Download)** și reporniți Home Assistant.
+2. Navigați la **HACS** > **Integrări** > meniul cu trei puncte > **Depozite personalizate (Custom repositories)**.
+3. Adăugați URL-ul: `https://github.com/prescornic/ha-agenda-sime-md` cu categoria **Integration**.
+4. Căutați **Agenda SIME MD**, apăsați **Descărcare (Download)** și reporniți Home Assistant.
+
+> [!TIP]
+> Butonul de instalare de mai sus funcționează și pe versiunile mai vechi: My Home Assistant redirecționează automat către HACS.
 
 ### Instalare Manuală
 1. Descărcați arhiva repository-ului.
@@ -69,7 +90,7 @@ Această integrare aduce catalogul școlar SIME direct în tabloul de bord Home 
 
 ## ⚙️ Configurare (Configuration)
 
-1. În Home Assistant, mergeți la **Setări** > **Dispozitive și servicii** > **Adăugare integrare**.
+1. Apăsați butonul [![Adaugă integrarea](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=agenda_sime_md) sau mergeți manual la **Setări** > **Dispozitive și servicii** > **Adăugare integrare**.
 2. Căutați **Agenda SIME MD**.
 3. Introduceți **Numele de utilizator** și **Parola** de pe [agenda.sime.md](https://agenda.sime.md).
 4. Selectați tipul contului (**Părinte** sau **Elev**).
