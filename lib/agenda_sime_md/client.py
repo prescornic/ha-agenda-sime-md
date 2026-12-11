@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import re
+import unicodedata
 import urllib.parse
 from datetime import datetime, timedelta
 from typing import Self
@@ -33,6 +34,22 @@ from .parser import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+# Disciplines evaluated without marks ("Fără notă") that must not affect the general average.
+EXCLUDED_FROM_GENERAL_AVERAGE: tuple[str, ...] = ("educatie pentru societate",)
+
+
+def _normalize_subject(name: str) -> str:
+    """Lowercase and strip diacritics (ț/ţ, ă, â, î, ș/ş) for robust subject matching."""
+    decomposed = unicodedata.normalize("NFKD", name)
+    stripped = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return " ".join(stripped.casefold().split())
+
+
+def is_excluded_from_general_average(subject: str) -> bool:
+    """Return True if the subject must be skipped when computing the general average."""
+    normalized = _normalize_subject(subject)
+    return any(normalized.startswith(excluded) for excluded in EXCLUDED_FROM_GENERAL_AVERAGE)
 
 
 DEFAULT_HEADERS = {
@@ -330,8 +347,12 @@ class SimeClient:
                 except (aiohttp.ClientError, TimeoutError, ValueError) as err:
                     _LOGGER.warning("Failed to fetch %s grades report: %s", sem_name, err)
 
-        # 6. Calculate overall general average
-        averages = [s.average for s in subjects.values() if s.average is not None]
+        # 6. Calculate overall general average (excluding ungraded disciplines)
+        averages = [
+            s.average
+            for s in subjects.values()
+            if s.average is not None and not is_excluded_from_general_average(s.subject)
+        ]
         general_avg = round(sum(averages) / len(averages), 2) if averages else None
 
         # 7. Fetch Timetable / Agenda Calendar

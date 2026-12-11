@@ -34,3 +34,13 @@ def test_invalidate_session():
     assert client.auth.session_id is None
     assert client.auth.portal_url is None
     assert len(client._student_urls) == 0
+
+
+def test_subject_excluded_from_general_average():
+    from lib.agenda_sime_md.client import is_excluded_from_general_average
+
+    assert is_excluded_from_general_average("Educație pentru societate")
+    assert is_excluded_from_general_average("Educaţie pentru societate")  # cedilla variant
+    assert is_excluded_from_general_average("  EDUCATIE  pentru Societate ")
+    assert not is_excluded_from_general_average("Matematica")
+    assert not is_excluded_from_general_average("Educație fizică")
